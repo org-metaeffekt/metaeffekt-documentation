@@ -1469,7 +1469,7 @@ Replace the following characters when naming folders:
 
 #### modeling conventions
 
-The name of the license files should be the same as the license file. The same conventions apply. See [folder naming](###-folder-naming).
+The name of the license files should be the same as the license file. The same conventions apply. See [folder naming](#-folder-naming).
 
 
 ---
