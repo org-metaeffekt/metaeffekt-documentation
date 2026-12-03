@@ -13,6 +13,12 @@ It features precise scanning, a comprehensive license database, and vulnerabilit
 
 See for more details: [{metæffekt} Kontinuum](metaeffekt-kontinuum/README.md).
 
+## {metæffekt} Kontinuum-Runtime
+
+The metaeffekt kontinuum-runtime repository houses both the dynamic CI/CD pipeline generator tooling and the runtime container environment used by metaeffekt-kontinuum.
+
+See for more details: [{metæffekt} Kontinuum-Runtime](metaeffekt-kontinuum-runtime/README.md).
+
 ## {metæffekt} Portfolio Manager
 
 The [{metæffekt} Portfolio Manager](metaeffekt-portfolio-manager/README.md) provides a simple and structured way to manage software-related documents—such as SBOMs and reports—while serving as a core component in an API-driven, service-oriented architecture for integration into diverse processing environments.
