@@ -70,7 +70,7 @@ This is necessary because each time a new index is built all the data in the dat
 Consequently, existing marker files with the status `IMPORTED` are invalid and thus must be ignored when the import task
 runs after the index is rebuilt. These marker files will then be overwritten by the new ones.
 Therefore, the `indexTimestamp` value must always be set to represent the time when the index was last built.
-Otherwise, there coud be markers that do not represent the actual status of the inventory file, which would lead to inconsistent information.
+Otherwise, there could be markers that do not represent the actual status of the inventory file, which would lead to inconsistent information.
 The `indexTimestamp` property is configured via the `II_IMPORT_INDEX_TIMESTAMP` property in the env.rc file.
 This can be defined in the `ISO-8601` format, e.g. `2026-11-02T11:00:00Z`.
 
