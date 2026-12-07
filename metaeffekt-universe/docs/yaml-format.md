@@ -29,50 +29,76 @@ Currently, the following special characters are not allowed:
 * , (is reserved for expressions)
 * mutated vowel (these will be supported in the future)
 
-Dates with year and month (and optionally with day) should be handled in the date and time notation of the USA, in brackets (YEAR-MONTH-DAY):
-    
-    Info-ZIP License (1997-10-05)
-    Info-ZIP License (2001-01-27)
-    
+#### Naming Conventions
+
+* always rename: "Licen**c**e" --> "Licen**s**e"
+    * Names containing "Licence" with a "c" should always be renamed to "License", even if it is written with a "c" in the license text itself!
+    * Exception: License name is in a different language than English, where the word is written with a "c".
+
+    * Dates with year and month (and optionally with day) should be handled in the date and time notation of ISO 8601 (international standard), in brackets (YEAR-MONTH-DAY):
+
+```
+Info-ZIP License (1997-10-05)
+```
+
+```
+Info-ZIP License (2001-01-27)
+```
 
 Variants of a license include (<modifier>) in the canonical name:
+```
+canonicalName: BSD 3-Clause License (copyright holder variant)
+```
 
-    canonicalName: BSD 3-Clause License (copyright holder variant)
+If **no specific name** is found in the license text (or source) it will be named generically:
+```
+canonicalName: BSD 3-Clause License (variant 001)
+```
 
-If a license variant does not mention a specific name it will be named generically:
-
-    canonicalName: BSD 3-Clause License (variant 001)
-
-If a license variant does contain a specific company's name that should be mentioned in brackets:
-    
-    BSD 3-Clause License (Open MPI)
+If a license variant **does contain a specific name** that should be mentioned in brackets:
+```    
+BSD 3-Clause License (Open MPI)
+```
 
 The canonicalName can contain multiple attributes like the variant, a special condition or the company name. 2 or more attributes are separated by a "**;**" in the canonicalName :
+```
+canonicalName: BSD 3-Clause License (Lawrence Berkeley National Labs; copyright holder variant)
 
-    canonicalName: BSD 3-Clause License (Lawrence Berkeley National Labs; copyright holder variant)
-    
-    canonicalName: BSD 3-Clause License (without binary clause; variant 002)
-    
-    canonicalName: Linking Exception (GPL; variant 002)
-    
+canonicalName: BSD 3-Clause License (without binary clause; variant 002)
+
+canonicalName: Linking Exception (GPL; variant 002)
+```
+
+#### Abbreviations
+
+Make sure to use abbreviations for the following terms:
+```
+End User License Agreement --> EULA
+Terms of Service --> TOS
+Terms of Use --> TOU
+Software Development Kit --> SDK
+Acceptable Use Policy --> AUP
+Non-Disclosure Agreement --> NDA
+Intellectual Property Rights --> IPR
+Software License Agreement --> SLA
+Free and Open-Source Software --> FOSS
+Digital Millennium Copyright Act --> DMCA
+Application Programming Interface --> API
+Terms and Conditions --> T&C
+...
+```
+
+Some license names might be very long. If there is an official abbreviation, consider using that as canonicalName.
 
 #### Examples
 
 INTERBASE PUBLIC LICENSE Version 1.0:
-
-    canonicalName: Interbase Public License 1.0
-
+```
+canonicalName: Interbase Public License 1.0
+```
 #### Hints
 
-Normal case. Keyword 'version'  or abbreviations like v1.0 are omitted.
-
-Some license names might be very long. If there is an official abbreviation, consider using that as canonicalName. 
-
-When adding yamls make sure to use abbreviations for the following terms:
-
-    End User License Agreement --> EULA
-    Terms of Service --> TOS
-    ...
+Normal case. Keyword 'version' or abbreviations like v1.0 are omitted.
 
 Furthermore, the canonical name should not include the following keywords / expressions:
 * license (use License with capital case)
@@ -91,15 +117,14 @@ An "and" in the title of the license should be replaced with a "&".
 shortName:
 * use "-OR-" between licenses
 
-
 #### Exceptions / Modifier - naming conventions
 * canonicalName: if the Exception or Modifier refers to a specific license or license group mention that license's 
   shortName in brackets. The license short name should be as precise as possible. Exceptions referring to the GPL must
   be distinguished from exceptions being combined with a specific license version (only) or any later version.
-  This supports precise license / exception identification and allows more precise expression conclusion and the 
+  This supports precise license / exception identification and allows more precise expression conclusion and the ^
   identification of combinatoric issues.
 
-* shortName: add the shortName of the license that the Exception or Modifier refers to at the end
+* shortName: add the shortName of the license that the Exception or Modifier refers to at the end (ex.: `-GPL-2.0`)
 
 #### Example
 
@@ -112,7 +137,9 @@ or
     category: Akka Exception
     shortName: Akka-Exception-BSL-1.1
 
-___
+<br>
+
+---
 
 ### `category`
 
@@ -127,7 +154,21 @@ Licenses can be grouped in categories. This attribute names the category for the
 
 * Category should not contain version
 * Align with canonical name concerning notation
-* should contain terms defining the type (such as Exception, Marker, Modifier)
+* should contain terms defining the type (such as Exception, Modifier)
+  * Except for Markers: the "`Marker`" is dropped from naming
+* should generally not contain document descriptors such as ``` License, Agreement, Notice ``` or similar
+  * exception: keep if needed for differentiation between 2 or more similarly named documents (e.x.: ABC License / ABC Notice / ABC Exception)
+
+#### Abbreviations
+
+Compare with abbreviations for canonicalName: if a keyword is already abbreviated keep it like that or consider further shortening.
+
+Make sure to use abbreviations for the following terms:
+
+```
+Public Source License --> PSL
+Non-Commercial --> NC
+```
 
 #### Example
 
@@ -139,7 +180,9 @@ shortName: GPL-3.0 ->
 
 The category is normally the short name without version; nevertheless, the category must be unique. Mixing two categories of different licenses by using the same category name may produce wrong results.
 
-___
+<br>
+
+---
 
 ### `spdxIdentifier`
 
@@ -155,14 +198,22 @@ SPDX Indentifier
 
 See https://spdx.org/licenses/
 
+<br>
+
 ---
 
 ### `shortName`
 
 #### Semantics
 
-Acronym of the license name. Only required in case no spdxIdentifier is provided or spdx uses '-only', '-or-later' or 'exception' suffixes and if spdx is to unspecific.
-E.g. "spdxIdentifier: Intel" or if they drop the version.
+Acronym of the license name. Uniquely describes the documents name, while being as short and possible and still recognisable.
+
+A shortName is required in case:
+
+1. no spdxIdentifier is provided,
+2. spdx uses '-only', '-or-later', 'exception' suffixes,
+3. if spdx is too unspecific (for example by dropping the version),
+4. if the spdxIdentifier deviates from our naming conventions.
 
 #### Example
 
@@ -175,28 +226,56 @@ E.g. "spdxIdentifier: Intel" or if they drop the version.
     spdxIdentifier: Classpath-exception-2.0  
     shortName: Classpath-Exception-2.0
 
+    spdxIdentifier: openvpn-openssl-exception
+    shortName: Linking-Exception-GPL-023
+
+    spdxIdentifier: Texinfo-exception    
+    shortName: TeX-Exception-GPL
+
+    spdxIdentifier: MS-RL    
+    shortName: MS-Reciprocal
+
+    spdxIdentifier: HPND-UC-export-US
+    shortName: PT-Var141
+
+
+#### Abbreviations
+
+Make sure to use abbreviations for the following terms:
+```
+Microsoft --> MS
+Windows --> Win
+Operating System --> OS
+Open Source Software --> OSS
+Limited Public License --> LPL
+Visual Studio --> VS
+Trademark --> TM
+Artificial Intelligence --> AI
+...
+```
+
+&rarr; Consider to further abbreviate the shortName, if still as long as canonicalName, or if the shortName is long in general.
+
 #### Hints
 
-A short name must not be provided if is redundant to the spdxIdentifier.
+⚠️ *EXPERIMENTAL*: Variants are noted with an additional `-var-001` at the end of the shortName.
 
-Nevertheless, the shortName must compensate notation issues we see with the SPDX conventions. E.g
+A short name must not be provided if is redundant to the spdxIdentifier. Nevertheless, the shortName must compensate notation issues we see with the SPDX conventions. E.g.:
 
 * '-only' is omitted; such cases require a shortName
 * '-or-later'; requires a shortName extended by '+'
-* '... exception'; requires a shortName with capital Exception
-* '... modifier'; requires a shortName with capital Modifier
+* '... exception'; requires a shortName with capital `-Exception`
+* '... modifier'; requires a shortName with capital `-Modifier`
 
-#### Other Conventions
-* Markers should include a capital "-Marker" in the shortName
+<br>
 
 ---
-
 
 ### `type`
 
 #### Semantics
 
-Species the type of the metadata.
+Specifies the type of the metadata.
 
 #### Basic Conventions
 
@@ -215,6 +294,8 @@ One of the following:
 
     type: exception
 
+<br>
+
 ---
 
 ### `otherIds`
@@ -227,6 +308,8 @@ Additional ids for the license from other tools and databases.
 
     otherIds:
      - "scancode:atmel-firmware"
+
+<br>
 
 ---
 
@@ -250,6 +333,8 @@ To match a license one alternativeName is generally enough. Add further variants
 
 Please note, that alternative names are case-sensitive. This means that variants in case must be included in a balanced extend.
 
+<br>
+
 ---
 
 ### `unspecific`
@@ -265,6 +350,8 @@ Marks license metadata as unspecific (no version information)
 #### Hints
 
 If multiple versions of a license exists each version has to be modelled. In addition, a undefined license meta data file need to created in the same category as fallback, when the version is available.
+
+<br>
 
 ---
 
@@ -284,6 +371,8 @@ General use for references to licenses that do not  count as associated licenses
 
 Temporary use for unresolved modelling and validation issues is allowed. In this case a verbose #FIXME: <cause> must be added to enable identification of such cases.
 
+<br>
+
 ---
 
 ### `ignoreMatches`
@@ -300,6 +389,8 @@ Lists matches of terms that can be ignored during validation of unique identific
 #### Hints
 
 Use only if multiple licenses need to be matched and our other methods (`expectedMatches`...) are not appropriate. The flag enables to keep up the validation rule that given terms are uniquely matched.
+
+<br>
 
 ---
 
@@ -349,6 +440,8 @@ OneOf is usually not applied for license texts (but can be if really needed), bu
 license concepts such as Public Domain. Before `oneOf` was supported
 alternativeNames`` (with all included limitations) have been applied for this use case.
 
+<br>
+
 ---
 
 ### `references`
@@ -372,6 +465,8 @@ List references to other licenses. This is especially useful to archive unique l
 The `references` use the `category` to reference other licenses. If the `category` does not match, the reference will not have any effect.
 
 Use this mindfully and only add `references` when you are sure that we do not want this license match to be shown.
+
+<br>
 
 ---
 
@@ -406,6 +501,8 @@ Previously modelled and in particular duplicate references can also be masked if
 
 Only mask non-essential or license specific passages (verify before use).
 
+<br>
+
 ---
 
 ### `combinedWith`
@@ -433,6 +530,8 @@ resolved license would be the "GNU General Public License 3.0 (with Linking exce
   combine with other licenses in an expression or exceptions. Exceptions to this rule exist, but need to be defined.
 - Use combinedWiths in combination with multi-licenses (an expression) in cases where a "standalone license" is not legally relevant and only a notice that lists or reproduces other licenses. (see XZ Utils Notice / XZ Utils License)
 
+<br>
+
 ---
 
 ### `representedAs`
@@ -450,6 +549,8 @@ Builds cluster of related licenses
 Use this when dealing with license variants e.g.
 "(copyright holder variant)" or "(variant 001)" and also groups like
 "Permission Terms", "BSD 3-Clause License"...
+
+<br>
 
 ---
 
@@ -474,6 +575,8 @@ canonicalName: BSD 2-Clause License (with advertizing clause; variant 001) ->
 
 Mostly used to cut variant tags or give further information on the license.
 
+<br>
+
 ---
 
 ### `mappings`
@@ -494,6 +597,8 @@ The mapping key and values are arguments for a regular expression replacement. T
 The mapping is applied to all texts. This means the mapping should provide enough context to not accidentally map other parts.
 
 Mappings are applied before segmentation and normalisation. This means that the mapping may require to compensate different formattings.
+
+<br>
 
 ---
 
@@ -610,6 +715,8 @@ double escape:
 ```
 The following characters *DO NOT HAVE TO BE ESCAPED*: @ 
 
+<br>
+
 ---
 
 ### `requiresCopyright`
@@ -630,6 +737,8 @@ DEFAULT: false
 If the license text states, that the copyright notice is required to be reproduced, included or published in the 
 documentation, this should be set to true and if not to false.
 
+<br>
+
 ---
 
 ### `defaultSourceCategory`
@@ -641,6 +750,8 @@ States the sourceCategory, used as a default
 #### Example
 
     defaultSourceCategory: annex
+
+<br>
 
 ---
 
@@ -658,6 +769,8 @@ Indicates whether a license notice is required for the given terms
 
 DEFAULT: true
 
+<br>
+
 ---
 
 ### `requiresSourceCodeProvision`
@@ -673,6 +786,8 @@ Indicates whether the license requires source code provisioning
 #### Hints
 
 DEFAULT: false
+
+<br>
 
 ---
 
@@ -691,6 +806,8 @@ Indicates whether the license requires a licenseTemplate (provision of the licen
 DEFAULT: null
 
 If the license text states, that any text is required to be reproduced, included or published in the notice, this should be set to true and if not to false.
+
+<br>
 
 ---
 
@@ -735,7 +852,9 @@ Needs to be specified if `requiresLicenseText=true` and placeholders are used in
 
 #### Hints
 
-The placeholders are always in double brackets such as `{{variable3rdClause}}` or `{{copyrightHolderNoWarranty}}`.
+The placeholders are always in double curly brackets such as `{{variable3rdClause}}` or `{{copyrightHolderNoWarranty}}`.
+
+<br>
 
 ---
 
@@ -752,6 +871,8 @@ Indicates whether the license requires a note in the notice, used in connection 
 #### Hints
 
 DEFAULT: false
+
+<br>
 
 ---
 
@@ -770,6 +891,8 @@ Used if requiresNote is set to true to define what should be included in the not
 #### Hints
 
 DEFAULT: false
+
+<br>
 
 ---
 
@@ -790,6 +913,8 @@ DEFAULT: true
 Concerns only english.
 
 BSD Alike, Permission Terms and Public Domain are examples for Licenses not requiring an article.
+
+<br>
 
 ---
 
@@ -830,6 +955,8 @@ The licenseTemplate may contain variables. The variables must be filled in notic
 VariableSyntax: 
 `licenseTemplate: "CONTENT {{variableName}} CONTENT"`
 
+<br>
+
 ---
 
 ### `status`
@@ -847,6 +974,8 @@ Shows the revision status of a license
 #### Hints
 
 The status should contain the task and the date.
+
+<br>
 
 ---
 
@@ -870,6 +999,8 @@ If two licenses are merged, add the canonicalName of the deprecated license.
 
 canonicalNames and the canonicalNameHistory is being verified by our tests. To check if canonicalNameHistory has been added correctly run "02_IncrementalTest"
 
+<br>
+
 ---
 
 ### `deprecated`
@@ -881,6 +1012,8 @@ Indicates that a license is no longer in use.
 #### Example
 
     deprecated: true
+
+<br>
 
 ---
 
@@ -898,6 +1031,8 @@ The license represented is just a renamed copy of the referenced license.
 
 Used for licenses that have "only" and "any later version" iterations (that have the same license texts) - see: GNU Lesser General Public License 3.0
 
+<br>
+
 ---
 
 ### `allowsLaterVersions`
@@ -913,6 +1048,8 @@ Whether the license association with this license allows for later versions of t
 #### Hints
 
 Relevant/Used for licenses containing  "(or any later version)".
+
+<br>
 
 ---
 
@@ -939,6 +1076,8 @@ A more detailed level of evidences.
     
                     "..."
 
+<br>
+
 ---
 
 ### `expressiveEvidence`
@@ -954,6 +1093,8 @@ Indicates whether the evidence of a license is expressive (Used to escape Conven
 #### Hints
 
 Normally an evidence should contain at least 3 words. Some evidences however contain technical terms, links or foreign languages. In case the evidence has less than 3 words, due to those circumstances, expressiveEvidence can be used to confirm that the evidence is supposed to be that short.
+
+<br>
 
 ---
 
@@ -977,6 +1118,8 @@ We use the following classification:
 * "limited copyleft"
 * "weak copyleft"
 
+<br>
+
 ---
 
 ### `baseTerms`
@@ -998,6 +1141,8 @@ For Example:
 GNU General Public License 2.0 (with exceptions) is not an actual license but enables clustering all GPL 2.0 with 
 exceptions. This construct uses baseTerms to point to the GPL 2.0 (required for Notice Engine)
 
+<br>
+
 ---
 
 ### `alternativeShortNames`
@@ -1015,6 +1160,8 @@ Alternative shortNames of the license.
 #### Hints
 
 Can be used to map
+
+<br>
 
 ---
 
@@ -1047,6 +1194,7 @@ Add " " around the expression - otherwise the square brackets will be ercognized
 
 Warning: spdxIdentifier and spdxExpression should never be in one yaml file at the same time. spdxExpression should be used as substitute if there is no spdxIdentifier!
 
+<br>
 
 ---
 
@@ -1094,6 +1242,9 @@ Backslash \: <Alt/Option> + <Shift> + <7>
 Pipe |: <Alt> + <7>;
 ```
 
+<br>
+
+---
 ### `expectedSpdxMatches`
 
 #### Semantics
@@ -1145,6 +1296,8 @@ Consider expectedMatches in cases where a separate multi-license (as expression)
 
 Use the test `ScannerIntegrationTest` to verify the integrity of the `expectedMatches` *(Test can be found in: "src/test/java/org/metaeffekt/terms/metadata/scanner/ScannerIntegrationTest.java")*. After performing changes to fix mismatches, delete the affected files from "/target/scanner/analysis". This will make the test reevaluate those yamls and they shouldn't be shown in the test anymore, if the fixes work correctly.
 
+<br>
+
 ---
 
 ### `modifiers` (WORK IN PROGRESS)
@@ -1174,16 +1327,16 @@ One could say that exceptions are a type of modifier. We differentiate different
 * modifiers should be categorised by using `type:modifier` or further specified subcategories.
 * make sure to be familiar with the terms of the base license that the modifier refers to, to be able to differentiate between it being an exception or modifier
 
+<br>
 
 ---
-
 
 ### `secondaryLicenses`
 
 #### Semantics
 
 Provide a list of secondary licenses under which a combined work can be alternatively distributed without license 
-conflicts. Effectively, the primary license can be replaced by one (or more) of the secondary licenses.
+conflicts. Effectively, the primary license can be replaced by one (or more) of the secondary licenses. This is also used for cases where licenses can be used after a certain time period has passed (ex: after 5 years).
 
 #### Example
 
@@ -1196,7 +1349,7 @@ conflicts. Effectively, the primary license can be replaced by one (or more) of 
       - "Eclipse Public License 1.0"
       - "CeCILL Free Software License Agreement 2.0"
       - "CeCILL Free Software License Agreement 2.1"
-      - "Mozilla Public Licence 2.0"
+      - "Mozilla Public License 2.0"
       - "GNU Lesser General Public License 2.1"
       - "GNU Lesser General Public License 3.0"
       - "Creative Commons BY-SA 3.0"
@@ -1210,6 +1363,10 @@ conflicts. Effectively, the primary license can be replaced by one (or more) of 
 * Only provide the immediate secondary licenses (NOT FUTURE LICENSES). Do not include any transitive information.
 * You may complete and extend the list of secondary licenses with translated variants of the original secondary licenses
 * Include 'or any later version' to model the secondary licenses precisely.
+
+<br>
+
+---
 
 ### `subcategories`
 
@@ -1271,7 +1428,9 @@ while Creative Commons BY (undefined) defines
 * Regularly review your categories with respect to consistent grouping of licenses.
 * Add subcategories to differentiate different groups of licenses (e.g. CC-BY-SA) in an overall category (e.g. CC)
 
-## Other Conventions
+---
+
+# Other Conventions
 * If a license variant matches the template (base license) we do not add a separate yaml for it, but rather add the license text into the "variants" folder of the template (base license)
   * exception: if the license variant contains a unique spdx or scancode ID, a separate yaml should be created in our database, so that the unique ID of the variant can be matched separately.
 #### Example   
@@ -1281,5 +1440,36 @@ while Creative Commons BY (undefined) defines
     but contains unique ID: 
     otherIds:
       - "scancode:bsd-3-clause-open-mpi"
+
+### `exceptions / modifiers`
+
+#### modeling conventions
+
+Ensure license references within exception’s or modifier's own text do not trigger a match for the referenced license (ex: `XXX Exception (GPL-2.0)`) 
+
+→ we do not want the `GPL-2.0` to match, since the license text simply describes the exception. Only match when it contains the complete (or substantial parts of) the base license text. 
+
+---
+
+### `folder naming`
+
+#### modeling conventions
+
+The name of the folder, where the yaml is placed in, should be named after the shortName, but only in lowercase letters.
+
+Replace the following characters when naming folders:
+
+```
+? --> undefined
+```
+
+---
+
+### `license text naming`
+
+#### modeling conventions
+
+The name of the license files should be the same as the license file. The same conventions apply. See [folder naming](#-folder-naming).
+
 
 ---
